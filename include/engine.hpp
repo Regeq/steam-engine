@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <cstdint>
 
 class Engine {
     public:
@@ -21,10 +22,11 @@ class Engine {
     
     Engine();
 
+    const EngineSpecs& getSpecs() const { return specs; }
 
     private:
         EngineSpecs specs;
         EngineState state;
         
-        void loadSpecsFromCSV(const std::string& filename);
+        void loadSpecsFromCSV();
 };
